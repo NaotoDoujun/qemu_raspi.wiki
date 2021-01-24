@@ -77,7 +77,7 @@ qemu-system-arm -kernel /root/kernel7.img \
  -sd /root/2019-09-26-raspbian-buster-lite.img -no-reboot -nographic
 ```
 ## pi3 [aarch64 raspi3]
-QEMU-5.1.0からはネットワーク利用可。だがQEMU-4.2.0以降は.Net Core3.1動作時にIlligal instruction発生。
+QEMU-5.1.0からはネットワーク利用可。だがQEMU-4.2.0以降は.Net Core3.1動作時にillegal instruction発生。
 run.sh
 ```
 qemu-system-aarch64 -kernel /root/kernel8.img \
