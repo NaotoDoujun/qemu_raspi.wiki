@@ -87,3 +87,6 @@ qemu-system-aarch64 -kernel /root/kernel8.img \
  -device usb-net,netdev=net0 -netdev user,id=net0,hostfwd=tcp::2222-:22
 
 ```
+
+# .Net Core3.1 動作確認
+
