@@ -63,7 +63,7 @@ qemu-system-arm -kernel /root/kernel-qemu-buster \
 ```
 
 ## pi2 [armv7l raspi2]  
-QEMU-5.2.0でもネットワーク利用不可。
+QEMU-5.2.0でもネットワーク利用不可。  
 Dockerfile_Test
 ```
 # Copy raspbian native kernel and DTB for pi2 [armv7l raspi2], pi3 [aarch64 raspi3]
