@@ -17,13 +17,13 @@ $ sudo umount /mnt/debian/
 apt update
 apt install locales sudo curl libc6 libgcc1 libgssapi-krb5-2 libicu63 libssl1.1 libstdc++6 zlib1g libgdiplus wget git
 ```
-〜再起動 piユーザ作成
+piユーザ作成
 ```
 /etc/hosts, /etc/hostname
 useradd -m -s /bin/bash pi && gpasswd -a pi sudo && echo "pi:raspberry" | chpasswd
 echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 ```
-〜再起動 piユーザで.net coreの手動インストール
+piユーザで.net coreの手動インストール
 ```
 wget https://download.visualstudio.microsoft.com/download/pr/2178c8a1-ad48-4e51-9ddd-4e3ab64d1f0e/68746abefadf62be43ca525653c915a1/dotnet-sdk-3.1.405-linux-arm.tar.gz
 mkdir -p $HOME/dotnet && tar zxf dotnet-sdk-3.1.405-linux-arm.tar.gz -C $HOME/dotnet
@@ -40,3 +40,50 @@ dotnet new console
 dotnet run
 ```
 
+# Dockerfile_Testとrun.sh
+pi1〜pi3のマシンエミュレート等はDockerfile_Testとrun.shを参照のこと。  
+pi2、pi3で使用するkernel.img、DTBファイルはraspbianディスクイメージのboot領域から抽出。  
+
+## pi1 [armv6l versatilepb]
+Dockerfile_Test
+```
+# Download raspbian image, kernel and DTB just for pi1 [armv6l versatilepb]
+RUN set -x \
+  && curl -O $RASPBIAN_IMAGE_URL/$RASPBIAN_IMAGE.zip \
+  && rm $RASPBIAN_IMAGE.zip \
+  && curl https://raw.githubusercontent.com/dhruvvyas90/qemu-rpi-kernel/$RPI_QEMU_KERNEL_COMMIT/$RPI_QEMU_KERNEL > kernel-qemu-buster \
+  && curl -O https://raw.githubusercontent.com/dhruvvyas90/qemu-rpi-kernel/$RPI_QEMU_KERNEL_COMMIT/versatile-pb.dtb
+```
+run.sh
+```
+qemu-system-arm -kernel /root/kernel-qemu-buster \
+ -dtb /root/versatile-pb.dtb -machine versatilepb -cpu arm1176 -m 256 \
+ -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" \
+ -hda /root/raspbian-lite.qcow2 -no-reboot -nographic -net "user,hostfwd=tcp::2222-:22" -net "nic"
+```
+
+## pi2 [armv7l raspi2]  
+QEMU-5.2.0でもネットワーク利用不可。
+Dockerfile_Test
+```
+# Copy raspbian native kernel and DTB for pi2 [armv7l raspi2], pi3 [aarch64 raspi3]
+COPY native/kernel/kernel7.img native/kernel/kernel8.img native/dtb/bcm2709-rpi-2-b.dtb native/dtb/bcm2710-rpi-3-b-plus.dtb /root/
+```
+run.sh
+```
+qemu-system-arm -kernel /root/kernel7.img \
+ -dtb /root/bcm2709-rpi-2-b.dtb -machine raspi2 -m 1024 \
+ -append "rw earlyprintk loglevel=8 console=ttyAMA0 root=/dev/mmcblk0p2 rw rootwait panic=1 rootfstype=ext4" \
+ -sd /root/2019-09-26-raspbian-buster-lite.img -no-reboot -nographic
+```
+## pi3 [aarch64 raspi3]
+QEMU-5.1.0からはネットワーク利用可。だがQEMU-4.2.0以降は.Net Core3.1動作時にIlligal instruction発生。
+run.sh
+```
+qemu-system-aarch64 -kernel /root/kernel8.img \
+ -dtb /root/bcm2710-rpi-3-b-plus.dtb -machine raspi3 -m 1024 \
+ -append "rw earlyprintk loglevel=8 console=ttyAMA0 root=/dev/mmcblk0p2 rootwait panic=1 rootfstype=ext4" \
+ -sd /root/2019-09-26-raspbian-buster-lite.img -no-reboot -nographic \
+ -device usb-net,netdev=net0 -netdev user,id=net0,hostfwd=tcp::2222-:22
+
+```
