@@ -90,3 +90,4 @@ qemu-system-aarch64 -kernel /root/kernel8.img \
 
 # .Net Core3.1 動作確認
 
+![dotnetCore 3.1 Screenshot](https://github.com/NaotoDoujun/qemu_raspi/blob/main/dotnet3.1.png?raw=true)
