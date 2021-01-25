@@ -1,5 +1,5 @@
 # ディスクイメージ作成手順
-Virtを使うのなら、qemu-3.1.0でも動作可能。よってQEMUのHostとなるコンテナ(debian:buster-slim)ではdebパッケージをインストールしている。  
+armv7l virtを使うのなら、qemu-3.1.0でも動作可能。よってQEMUのHostとなるコンテナ(debian:buster-slim)ではdebパッケージをインストールしている。  
 
 [raspi.debian.net](https://raspi.debian.net)からダウンロードしたpi2B用ディスクイメージからブート領域をマウントし、カーネル・RAMディスクを抽出。  
 ```
