@@ -43,6 +43,7 @@ dotnet run
 # Dockerfile_Testとrun.sh
 pi1〜pi3のマシンエミュレート等はDockerfile_Testとrun.shを参照のこと。  
 pi2、pi3で使用するkernel.img、DTBファイルはraspbianディスクイメージのboot領域から抽出。  
+QEMUの各バージョンを試すため、ソースコードからのbuildとしている。  
 
 ## pi1 [armv6l versatilepb]
 Dockerfile_Test
