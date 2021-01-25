@@ -43,7 +43,7 @@ dotnet run
 # Dockerfile_Testとrun.sh
 pi1〜pi3のマシンエミュレート等はDockerfile_Testとrun.shを参照のこと。  
 pi2、pi3で使用するkernel.img、DTBファイルはraspbianディスクイメージのboot領域から抽出。  
-QEMUの各バージョンを試すため、ソースコードからのbuildとしている。  
+QEMUは各バージョンを試すため、ソースコードからのbuildとしている。ninja-buildはQEMU-5.2.0から必要。  
 
 ## pi1 [armv6l versatilepb]
 Dockerfile_Test
@@ -90,5 +90,5 @@ qemu-system-aarch64 -kernel /root/kernel8.img \
 ```
 
 # .Net Core3.1 動作確認
-
+armv7l virt上のdebian raspi2にて確認。  
 ![dotnetCore 3.1 Screenshot](https://github.com/NaotoDoujun/qemu_raspi/blob/main/dotnet3.1.png?raw=true)
