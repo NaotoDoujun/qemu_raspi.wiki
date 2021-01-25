@@ -44,7 +44,8 @@ dotnet run
 pi1〜pi3のマシンエミュレート等はDockerfile_Testとrun.shを参照のこと。  
 pi2、pi3で使用するkernel.img、DTBファイルはraspbianディスクイメージのboot領域から抽出。  
 QEMUは各バージョンを試すため、ソースコードからのbuildとしている。ninja-buildはQEMU-5.2.0から必要。  
-QEMUのHostとなるコンテナはubuntu:20.04を使用。ubuntu:20.04ではglibcのstimeがないためQEMU-4.1.0はbuildエラーになる。QEMU-4.1.1でfix。  
+QEMUのHostとなるコンテナはubuntu:20.04を使用。  
+ubuntu:20.04ではglibcのstimeがないためQEMU-4.1.0はbuildエラーになる。QEMU-4.1.1でfix。  
 
 ## pi1 [armv6l versatilepb]
 Dockerfile_Test
