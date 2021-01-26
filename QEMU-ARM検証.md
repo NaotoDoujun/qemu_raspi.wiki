@@ -19,7 +19,6 @@ apt install locales sudo curl libc6 libgcc1 libgssapi-krb5-2 libicu63 libssl1.1 
 ```
 piユーザ作成
 ```
-/etc/hosts, /etc/hostname
 useradd -m -s /bin/bash pi && gpasswd -a pi sudo && echo "pi:raspberry" | chpasswd
 echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 ```
