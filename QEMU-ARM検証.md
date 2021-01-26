@@ -5,7 +5,7 @@ armv7l virtを使うのなら、qemu-3.1.0でも動作可能。よってQEMUのH
 ```
 $ curl -O https://raspi.debian.net/verified/20200831_raspi_2.img.xz
 $ unxz 20200831_raspi_2.img.xz 
-$ mkdir mnt/debian
+$ mkdir /mnt/debian
 $ sudo mount -v -o offset=1048576 -t vfat ./20200831_raspi_2.img /mnt/debian
 $ cp /mnt/debian/vmlinuz-4.19.0-10-armmp /root
 $ cp /mnt/debian/initrd.img-4.19.0-10-armmp /root
